@@ -25,7 +25,7 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
 - Responsive rock-themed design with shared header, footer, and mobile menu across all pages.
 - Category filter buttons on `menu.html` (all items remain visible if JavaScript is disabled).
 - Demo-only contact form with labels and client-side validation.
-- Copyright-free rock-inspired background music loop powered by the Web Audio API, with a floating **Play Music / Pause Music** button, `sessionStorage` state across pages, and automatic start on first user interaction when browsers block autoplay. (Can easily be swapped for a royalty-free `audio/bg-music.mp3` file later.)
+- Original copyright-free slow acoustic-rock ballad background loop powered by the Web Audio API, with a floating **Play Music / Pause Music** button, `sessionStorage` state across pages, and automatic start on first user interaction when browsers block autoplay. (Can easily be swapped for a royalty-free `audio/bg-music.mp3` file later.)
 
 ## Live Site
 - GitHub Pages: https://2024417922-a11y.github.io/bros-brew/
