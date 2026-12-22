@@ -605,6 +605,46 @@ h1, h2, h3 {
 }
 
 /* ============================================================
+   FLOATING MUSIC TOGGLE BUTTON
+   ============================================================ */
+.music-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--section-a);
+  color: var(--text-light);
+  border: 2px solid var(--highlight);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+.music-toggle:hover {
+  background-color: var(--section-b);
+  transform: translateY(-2px);
+}
+
+.music-toggle.is-playing {
+  background-color: var(--btn-primary);
+  box-shadow: 0 0 18px rgba(212, 102, 101, 0.45);
+}
+
+/* ============================================================
    RESPONSIF UNTUK MUDAH ALIH
    ============================================================ */
 @media (max-width: 768px) {
@@ -643,5 +683,16 @@ h1, h2, h3 {
   .site-nav a {
     display: block;
     text-align: center;
+  }
+
+  .site-footer {
+    padding-bottom: 4.5rem;
+  }
+
+  .music-toggle {
+    right: 14px;
+    bottom: 14px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.8rem;
   }
 }
