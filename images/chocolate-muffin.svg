@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi Chocolate Muffin Bros' Brew">
+  <rect width="400" height="260" fill="#090806"/>
+  <polygon points="145,130 255,130 238,200 162,200" fill="#8D1312" stroke="#F5EFE6" stroke-width="4"/>
+  <path d="M128 132 q0 -65 72 -65 q72 0 72 65 z" fill="#420816" stroke="#D46665" stroke-width="4"/>
+  <circle cx="170" cy="100" r="6" fill="#F5EFE6"/>
+  <circle cx="205" cy="86" r="6" fill="#F5EFE6"/>
+  <circle cx="230" cy="110" r="6" fill="#F5EFE6"/>
+  <circle cx="192" cy="116" r="5" fill="#D46665"/>
+  <text x="24" y="236" fill="#D46665" font-family="Impact, sans-serif" font-size="22" letter-spacing="2">CHOCOLATE MUFFIN • PASTRY</text>
+</svg>
