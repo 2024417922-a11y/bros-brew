@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi Butter Croissant Bros' Brew">
+  <rect width="400" height="260" fill="#090806"/>
+  <circle cx="70" cy="60" r="36" fill="#420816" stroke="#D46665" stroke-width="3"/>
+  <ellipse cx="200" cy="175" rx="110" ry="20" fill="#420816" stroke="#D46665" stroke-width="3"/>
+  <path d="M105 162 q40 -95 95 -95 q55 0 95 95 q-35 -25 -95 -25 q-60 0 -95 25 z" fill="#D46665" stroke="#F5EFE6" stroke-width="4"/>
+  <path d="M155 145 q-5 -42 20 -70 M200 137 v-70 M245 145 q5 -42 -20 -70" fill="none" stroke="#420816" stroke-width="5" stroke-linecap="round"/>
+  <text x="24" y="236" fill="#D46665" font-family="Impact, sans-serif" font-size="22" letter-spacing="2">BUTTER CROISSANT • PASTRY</text>
+</svg>
