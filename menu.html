@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Bros' Brew</title>
+  <meta name="description" content="Full Bros' Brew menu covering Coffee, Pastry, and Western items priced in RM.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared header on all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo.png" alt="Bros' Brew logo">
+        Bros' Brew
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html" class="active" aria-current="page">Menu</a></li>
+          <li><a href="events.html">News/Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Our Setlist</span>
+        <h1>Bros' Brew Menu</h1>
+        <p>Filter by category below or browse all items priced in RM.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Category filter buttons (all items remain visible if JS is disabled) -->
+        <div class="filter-bar" role="group" aria-label="Filter menu categories">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+          <button class="filter-btn" type="button" data-filter="pastry" aria-pressed="false">Pastry</button>
+          <button class="filter-btn" type="button" data-filter="western" aria-pressed="false">Western</button>
+        </div>
+
+        <div class="card-grid">
+          <!-- COFFEE -->
+          <article class="card menu-item" data-category="coffee">
+            <img class="card-img" src="images/americano.svg" alt="Illustration of an Americano from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Coffee</span>
+                <span class="price">RM8</span>
+              </div>
+              <h3>Americano</h3>
+              <p>Classic espresso topped with hot water for a crisp, bold coffee flavor.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="coffee">
+            <img class="card-img" src="images/latte.svg" alt="Illustration of a Latte from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Coffee</span>
+                <span class="price">RM11</span>
+              </div>
+              <h3>Latte</h3>
+              <p>Smooth espresso balanced with creamy steamed milk and light foam.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="coffee">
+            <img class="card-img" src="images/mocha.svg" alt="Illustration of a Mocha from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Coffee</span>
+                <span class="price">RM12</span>
+              </div>
+              <h3>Mocha</h3>
+              <p>Rich espresso blended with dark chocolate for a sweet, velvety finish.</p>
+            </div>
+          </article>
+
+          <!-- PASTRY -->
+          <article class="card menu-item" data-category="pastry">
+            <img class="card-img" src="images/croissant.svg" alt="Illustration of a Butter Croissant from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Pastry</span>
+                <span class="price">RM7</span>
+              </div>
+              <h3>Butter Croissant</h3>
+              <p>Flaky golden pastry that is crisp outside and soft, buttery inside.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="pastry">
+            <img class="card-img" src="images/chocolate-muffin.svg" alt="Illustration of a Chocolate Muffin from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Pastry</span>
+                <span class="price">RM6</span>
+              </div>
+              <h3>Chocolate Muffin</h3>
+              <p>Moist muffin packed with chocolate chips that pairs well with hot coffee.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="pastry">
+            <img class="card-img" src="images/cinnamon-roll.svg" alt="Illustration of a Cinnamon Roll from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Pastry</span>
+                <span class="price">RM9</span>
+              </div>
+              <h3>Cinnamon Roll</h3>
+              <p>Warm swirled pastry infused with cinnamon and finished with light glaze.</p>
+            </div>
+          </article>
+
+          <!-- WESTERN -->
+          <article class="card menu-item" data-category="western">
+            <img class="card-img" src="images/chicken-chop.svg" alt="Illustration of grilled Chicken Chop from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Western</span>
+                <span class="price">RM18</span>
+              </div>
+              <h3>Chicken Chop</h3>
+              <p>Tender grilled chicken topped with rich, savory black pepper sauce.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="western">
+            <img class="card-img" src="images/spaghetti.svg" alt="Illustration of Spaghetti Bolognese from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Western</span>
+                <span class="price">RM16</span>
+              </div>
+              <h3>Spaghetti Bolognese</h3>
+              <p>Spaghetti tossed in a slow-simmered tomato and minced beef sauce.</p>
+            </div>
+          </article>
+
+          <article class="card menu-item" data-category="western">
+            <img class="card-img" src="images/beef-burger.svg" alt="Illustration of a Beef Burger from Bros' Brew">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Western</span>
+                <span class="price">RM17</span>
+              </div>
+              <h3>Beef Burger</h3>
+              <p>Juicy beef patty served in a toasted bun with our house special sauce.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer on all pages -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Bros' Brew</strong> &copy; 2026. Open daily: 9:00 AM – 10:00 PM.</p>
+        <p class="footer-note">Disclaimer: Bros' Brew is a <strong>fictional</strong> coffee shop created for learning and demo purposes only.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="events.html">News/Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
