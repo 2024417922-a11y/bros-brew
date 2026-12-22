@@ -100,8 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. BACKGROUND ROCK-INSPIRED MUSIC (WEB AUDIO API)
-  // Generates a warm, copyright-free blues-rock instrumental loop with no external MP3 needed.
+  // 4. BACKGROUND SLOW ACOUSTIC-ROCK BALLAD (WEB AUDIO API)
+  // Generates an original, copyright-free slow arpeggiated ballad loop with no external MP3 needed.
   const musicToggle = document.getElementById("music-toggle");
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
 
@@ -119,20 +119,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const savedPref = sessionStorage.getItem(STORAGE_KEY);
     const wantsMusic = savedPref !== "off";
 
-    // Simple 16-step (4-bar) warm blues-rock progression in A minor (frequencies in Hz)
-    const bassLine = [
-      110.0, 0, 110.0, 130.81,   // A2, A2, C3
-      98.0,  0, 98.0,  110.0,    // G2, G2, A2
-      87.31, 0, 87.31, 98.0,     // F2, F2, G2
-      98.0,  0, 110.0, 123.47    // G2, A2, B2
+    // Original 4-bar ballad progression: Dm -> C -> Gm -> Asus4/A
+    // 8 eighth-note steps per bar (32 steps total)
+    const bars = [
+      { bass: 146.83, pad: [220.0, 293.66, 349.23], arp: [220.0, 293.66, 349.23, 440.0, 349.23, 293.66, 329.63, 293.66] },
+      { bass: 130.81, pad: [196.0, 261.63, 329.63], arp: [196.0, 261.63, 329.63, 392.0, 329.63, 261.63, 293.66, 261.63] },
+      { bass: 98.0,   pad: [196.0, 233.08, 293.66], arp: [196.0, 233.08, 293.66, 392.0, 293.66, 233.08, 261.63, 233.08] },
+      { bass: 110.0,  pad: [164.81, 220.0, 277.18], arp: [164.81, 220.0, 293.66, 277.18, 329.63, 277.18, 220.0, 164.81] }
     ];
-
-    const chordRiffs = [
-      [220.0, 329.63], null, [220.0, 329.63], null,  // A5 power chord
-      [196.0, 293.66], null, [196.0, 293.66], null,  // G5 power chord
-      [174.61, 261.63], null, [174.61, 261.63], null, // F5 power chord
-      [196.0, 293.66], null, [220.0, 261.63], null   // G5 -> Am feel
-    ];
+    const TOTAL_STEPS = bars.length * 8;
 
     // Reveal the button only when JavaScript & Web Audio are available
     musicToggle.hidden = false;
@@ -147,25 +142,60 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!audioCtx) {
         audioCtx = new AudioCtx();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.22; // Soft background volume
+        masterGain.gain.value = 0.28; // Warm, relaxed cafe volume
         masterGain.connect(audioCtx.destination);
       }
     }
 
-    function playTone(freq, duration, type, volume, cutoffHz) {
+    // Plucked acoustic-guitar-inspired note with gentle filter decay
+    function playPluck(freq, duration, volume) {
+      const now = audioCtx.currentTime;
+      const oscA = audioCtx.createOscillator();
+      const oscB = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      oscA.type = "triangle";
+      oscA.frequency.setValueAtTime(freq, now);
+
+      oscB.type = "sawtooth";
+      oscB.frequency.setValueAtTime(freq, now);
+      oscB.detune.setValueAtTime(3.5, now); // Subtle natural warmth
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1900, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + duration * 0.75);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      oscA.connect(filter);
+      oscB.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      oscA.start(now);
+      oscB.start(now);
+      oscA.stop(now + duration + 0.04);
+      oscB.stop(now + duration + 0.04);
+    }
+
+    // Soft sustained bass note
+    function playBass(freq, duration) {
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
 
-      osc.type = type;
+      osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(cutoffHz, now);
+      filter.frequency.setValueAtTime(360, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(filter);
@@ -173,81 +203,76 @@ document.addEventListener("DOMContentLoaded", function () {
       gain.connect(masterGain);
 
       osc.start(now);
-      osc.stop(now + duration + 0.02);
+      osc.stop(now + duration + 0.05);
     }
 
-    function playKick() {
+    // Gentle warm ambient pad chord for ballad depth
+    function playPadChord(notes, duration) {
+      const now = audioCtx.currentTime;
+      notes.forEach(function (freq) {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(520, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      });
+    }
+
+    // Very soft deep pulse on beat 1 of each bar
+    function playSoftPulse() {
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
 
       osc.type = "sine";
-      osc.frequency.setValueAtTime(125, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+      osc.frequency.setValueAtTime(92, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.22);
 
-      gain.gain.setValueAtTime(0.28, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
 
       osc.connect(gain);
       gain.connect(masterGain);
 
       osc.start(now);
-      osc.stop(now + 0.19);
-    }
-
-    function playHat() {
-      const now = audioCtx.currentTime;
-      const bufferSize = Math.floor(audioCtx.sampleRate * 0.045);
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
-      }
-
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "highpass";
-      filter.frequency.setValueAtTime(5500, now);
-
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-
-      noise.start(now);
+      osc.stop(now + 0.28);
     }
 
     function playStep() {
       if (!audioCtx || audioCtx.state !== "running") return;
 
-      const idx = stepIndex % bassLine.length;
+      const idx = stepIndex % TOTAL_STEPS;
+      const bar = bars[Math.floor(idx / 8)];
+      const beatInBar = idx % 8;
 
-      // Bass note
-      if (bassLine[idx] > 0) {
-        playTone(bassLine[idx], 0.34, "triangle", 0.32, 420);
+      if (beatInBar === 0) {
+        playBass(bar.bass, 2.9);
+        playPadChord(bar.pad, 3.2);
+        playSoftPulse();
+      } else if (beatInBar === 4) {
+        playBass(bar.bass * 1.0, 1.5);
       }
 
-      // Warm rock guitar-style chord strum
-      if (chordRiffs[idx]) {
-        chordRiffs[idx].forEach(function (noteFreq) {
-          playTone(noteFreq, 0.38, "sawtooth", 0.09, 950);
-        });
-      }
+      // Plucked arpeggio note rings smoothly into the next
+      const accent = beatInBar === 0 || beatInBar === 3 ? 0.14 : 0.1;
+      playPluck(bar.arp[beatInBar], 1.35, accent);
 
-      // Subtle drum groove
-      if (idx % 4 === 0) {
-        playKick();
-      } else if (idx % 2 === 1) {
-        playHat();
-      }
-
-      stepIndex = (stepIndex + 1) % bassLine.length;
+      stepIndex = (stepIndex + 1) % TOTAL_STEPS;
       sessionStorage.setItem(STEP_KEY, String(stepIndex));
     }
 
@@ -266,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
             sessionStorage.setItem(STORAGE_KEY, "on");
             updateButton();
             playStep();
-            loopTimer = window.setInterval(playStep, 300); // ~100 BPM eighth-note groove
+            loopTimer = window.setInterval(playStep, 420); // ~71 BPM slow rock ballad
           }
         })
         .catch(function () {
