@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi Chicken Chop Bros' Brew">
+  <rect width="400" height="260" fill="#090806"/>
+  <ellipse cx="200" cy="145" rx="130" ry="62" fill="#420816" stroke="#F5EFE6" stroke-width="4"/>
+  <ellipse cx="200" cy="145" rx="108" ry="48" fill="#5F0C16" stroke="#D46665" stroke-width="2"/>
+  <path d="M125 148 q18 -46 72 -42 q52 4 64 40 q-12 36 -68 38 q-56 2 -68 -36 z" fill="#D46665" stroke="#F5EFE6" stroke-width="3"/>
+  <line x1="152" y1="126" x2="232" y2="126" stroke="#420816" stroke-width="4"/>
+  <line x1="146" y1="146" x2="244" y2="146" stroke="#420816" stroke-width="4"/>
+  <line x1="158" y1="166" x2="228" y2="166" stroke="#420816" stroke-width="4"/>
+  <text x="24" y="236" fill="#D46665" font-family="Impact, sans-serif" font-size="22" letter-spacing="2">CHICKEN CHOP • WESTERN</text>
+</svg>
