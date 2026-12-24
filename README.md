@@ -25,6 +25,7 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
 - Responsive rock-themed design with shared header, footer, and mobile menu across all pages.
 - Category filter buttons on `menu.html` (all items remain visible if JavaScript is disabled).
 - Demo-only contact form with labels and client-side validation.
+- Global visitor counter badge in the footer (counts once per session via CounterAPI with `localStorage` fallback).
 
 ## Image Credits
 - Original logo (`images/logo.png`) and all 9 custom menu photos (`americano.jpg`, `latte.jpg`, `mocha.jpg`, `croissant.jpg`, `chocolate-muffin.jpg`, `cinnamon-roll.jpg`, `lamb-chop.jpg`, `spaghetti.jpg`, `beef-burger.jpg`) — **Credit: Bros' Brew**.
