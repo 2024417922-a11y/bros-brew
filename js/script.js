@@ -98,4 +98,57 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  // 4. VISITOR COUNTER (Global counter API with localStorage fallback)
+  const visitorBadge = document.querySelector(".visitor-badge");
+  const visitorCountEl = document.getElementById("visitor-count");
+
+  if (visitorBadge && visitorCountEl) {
+    const SESSION_FLAG = "brosBrewVisited";
+    const SESSION_COUNT = "brosBrewVisitorCount";
+    const LOCAL_COUNT = "brosBrewLocalVisits";
+    const API_BASE = "https://api.counterapi.dev/v1/bros-brew-2026/visits";
+
+    function showCount(count) {
+      visitorCountEl.textContent = Number(count).toLocaleString("en-US");
+      visitorBadge.hidden = false;
+    }
+
+    function useLocalFallback(alreadyVisited) {
+      let localCount = Number(localStorage.getItem(LOCAL_COUNT)) || 0;
+      if (!alreadyVisited) {
+        localCount += 1;
+        localStorage.setItem(LOCAL_COUNT, String(localCount));
+        sessionStorage.setItem(SESSION_FLAG, "1");
+      }
+      sessionStorage.setItem(SESSION_COUNT, String(localCount));
+      showCount(localCount);
+    }
+
+    const alreadyVisited = sessionStorage.getItem(SESSION_FLAG) === "1";
+    const cachedCount = sessionStorage.getItem(SESSION_COUNT);
+
+    if (alreadyVisited && cachedCount) {
+      showCount(cachedCount);
+    } else {
+      const endpoint = alreadyVisited ? API_BASE : API_BASE + "/up";
+      fetch(endpoint)
+        .then(function (res) {
+          if (!res.ok) throw new Error("Counter API error");
+          return res.json();
+        })
+        .then(function (data) {
+          if (typeof data.count === "number") {
+            sessionStorage.setItem(SESSION_FLAG, "1");
+            sessionStorage.setItem(SESSION_COUNT, String(data.count));
+            showCount(data.count);
+          } else {
+            useLocalFallback(alreadyVisited);
+          }
+        })
+        .catch(function () {
+          useLocalFallback(alreadyVisited);
+        });
+    }
+  }
 });
