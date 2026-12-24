@@ -42,3 +42,17 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, select the `main` branch and `/ (root)` folder, then click **Save**.
 4. All links use relative paths, so the site runs directly on GitHub Pages.
+
+## Team
+-[ Zulaikha ] - [Website development, GitHub deployment, final review]
+- [Rabiatul] - [documentation,Logo design, testing, organisation and users, sitemap]
+- [Norli] - [documentation,Concept (shop name, colours, theme), testing summary, team contributions, ]
+- [Rusydina] - [ddocumentation,Menu images, design rationale, features and technical implementation ]
+
+## Known Limitations
+- The contact form is a demo and does not send messages.
+- The visitor counter depends on an external service. If it is unavailable,
+  it only counts visits in the user's own browser.
+
+## AI Use
+Antigravity was used to help build this website. [Antigravity was used to help build this website. The team reviewed the code and content, and tested the navigation, menu filter, contact form and mobile layout. We adjusted the colours, menu items and images to fit our concept.]
