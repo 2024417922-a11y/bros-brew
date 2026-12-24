@@ -27,7 +27,7 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
 - Demo-only contact form with labels and client-side validation.
 
 ## Image Credits
-- Original logo (`images/logo.png`) and custom menu photos (`mocha.jpg`, `croissant.jpg`, `chocolate-muffin.jpg`, `cinnamon-roll.jpg`, `chicken-chop.jpg`) — **Credit: Bros' Brew**.
+- Original logo (`images/logo.png`) and all 9 custom menu photos (`americano.jpg`, `latte.jpg`, `mocha.jpg`, `croissant.jpg`, `chocolate-muffin.jpg`, `cinnamon-roll.jpg`, `chicken-chop.jpg`, `spaghetti.jpg`, `beef-burger.jpg`) — **Credit: Bros' Brew**.
 
 ## Live Site
 - GitHub Pages: https://2024417922-a11y.github.io/bros-brew/
