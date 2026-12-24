@@ -107,7 +107,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const SESSION_FLAG = "brosBrewVisited";
     const SESSION_COUNT = "brosBrewVisitorCount";
     const LOCAL_COUNT = "brosBrewLocalVisits";
-    const API_BASE = "https://api.counterapi.dev/v1/bros-brew-2026/visits";
+    const HIT_URL = "https://abacus.jasoncameron.dev/hit/bros-brew-2026/visits";
+    const GET_URL = "https://abacus.jasoncameron.dev/get/bros-brew-2026/visits";
 
     function showCount(count) {
       visitorCountEl.textContent = Number(count).toLocaleString("en-US");
@@ -131,17 +132,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (alreadyVisited && cachedCount) {
       showCount(cachedCount);
     } else {
-      const endpoint = alreadyVisited ? API_BASE : API_BASE + "/up";
+      const endpoint = alreadyVisited ? GET_URL : HIT_URL;
       fetch(endpoint)
         .then(function (res) {
           if (!res.ok) throw new Error("Counter API error");
           return res.json();
         })
         .then(function (data) {
-          if (typeof data.count === "number") {
+          if (typeof data.value === "number") {
             sessionStorage.setItem(SESSION_FLAG, "1");
-            sessionStorage.setItem(SESSION_COUNT, String(data.count));
-            showCount(data.count);
+            sessionStorage.setItem(SESSION_COUNT, String(data.value));
+            showCount(data.value);
           } else {
             useLocalFallback(alreadyVisited);
           }
