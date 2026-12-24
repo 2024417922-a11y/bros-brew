@@ -604,6 +604,27 @@ h1, h2, h3 {
   text-decoration: underline;
 }
 
+.visitor-badge {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  background-color: var(--section-b);
+  border: 1px solid var(--highlight);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+.visitor-badge[hidden] {
+  display: none;
+}
+
+.visitor-badge span {
+  color: var(--highlight);
+}
+
 /* ============================================================
    RESPONSIF UNTUK MUDAH ALIH
    ============================================================ */
