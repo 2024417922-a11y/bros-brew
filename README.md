@@ -56,4 +56,4 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
   it only counts visits in the user's own browser.
 
 ## AI Use
-Antigravity was used to help build this website. Antigravity was used to help build this website. The team reviewed the code and content, and tested the navigation, menu filter, contact form and mobile layout. We adjusted the colours, menu items and images to fit our concept.
+Antigravity was used to help build this website. The team reviewed the code and content, and tested the navigation, menu filter, contact form and mobile layout. We adjusted the colours, menu items and images to fit our concept.
