@@ -51,7 +51,7 @@ A simple static website for **Bros' Brew**, a **fictional** rock-music-themed co
 - Zulaikha  - Website development, GitHub deployment, final review
 - Rabiatul - documentation,Logo design, testing, organisation and users, sitemap
 - Norli - documentation,Concept (shop name, colours, theme), testing summary, team contributions, 
-- [Rusydina] - documentation,Menu images, design rationale, features and technical implementation 
+- Rusydina - documentation,Menu images, design rationale, features and technical implementation 
 
 ## Known Limitations
 - The contact form is a demo and does not send messages.
